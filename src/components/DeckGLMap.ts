@@ -368,6 +368,7 @@ export class DeckGLMap {
   private debouncedRebuildLayers: () => void;
   private debouncedFetchBases: () => void;
   private rafUpdateLayers: () => void;
+  private handleThemeChange: (e: Event) => void;
   private moveTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
   constructor(container: HTMLElement, initialState: DeckMapState) {
@@ -389,13 +390,14 @@ export class DeckGLMap {
     this.setupDOM();
     this.popup = new MapPopup(container);
 
-    window.addEventListener('theme-changed', (e: Event) => {
+    this.handleThemeChange = (e: Event) => {
       const theme = (e as CustomEvent).detail?.theme as 'dark' | 'light';
       if (theme) {
         this.switchBasemap(theme);
         this.render(); // Rebuilds Deck.GL layers with new theme-aware colors
       }
-    });
+    };
+    window.addEventListener('theme-changed', this.handleThemeChange);
 
     this.initMapLibre();
 
@@ -4569,6 +4571,8 @@ export class DeckGLMap {
   }
 
   public destroy(): void {
+    window.removeEventListener('theme-changed', this.handleThemeChange);
+
     if (this.moveTimeoutId) {
       clearTimeout(this.moveTimeoutId);
       this.moveTimeoutId = null;
