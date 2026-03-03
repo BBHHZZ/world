@@ -80,14 +80,7 @@
     "noSignals": "No recent high-severity signals.",
     "assessmentUnavailable": "Assessment unavailable.",
     "noNews": "No recent country-specific coverage.",
-    "noMarkets": "No active markets for this country.",
     "noIndicators": "No country-specific indicators available.",
-    "components": {
-      "unrest": "Unrest",
-      "conflict": "Conflict",
-      "security": "Security",
-      "information": "Information"
-    },
     "nearbyPorts": "Nearby Ports",
     "detected": "Detected",
     "notDetected": "No",
@@ -1106,6 +1099,11 @@
       "sectionIntelligence": "Intelligence",
       "headlineMemoryLabel": "Headline Memory",
       "headlineMemoryDesc": "Remember seen headlines to highlight new stories"
+    },
+    "settings": {
+      "dataManagementLabel": "Data Management",
+      "exportSettings": "Export Settings",
+      "importSettings": "Import Settings"
     },
     "cascade": {
       "noImpacts": "No country impacts detected",
@@ -2243,3 +2241,4 @@
     "clickToReset": "Click to reset"
   }
 }
+
